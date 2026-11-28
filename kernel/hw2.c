@@ -75,6 +75,7 @@ asmlinkage long sys_check_ban(pid_t pid, char ban){
 		return -ESRCH;
 	}
 	if(check_ban_helper(ban, current->ban_char)){
+    	put_task_struct(task);
 		return -EPERM;
 	}
 	
