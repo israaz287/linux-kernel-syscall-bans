@@ -897,7 +897,7 @@ SYSCALL_DEFINE1(pipe, int __user *, fildes)
 	///hw2
         char c;
         c = current->ban_char;
-        if(c == '2' || c == '3' || c == '5' || c == '7'){
+        if(c == '2' || c == '3' || c == '4' || c == '7'){
                 return -EPERM;
         }
 	return sys_pipe2(fildes, 0);
