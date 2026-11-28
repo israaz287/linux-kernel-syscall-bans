@@ -61,7 +61,7 @@ asmlinkage long sys_get_ban(char ban){
 asmlinkage long sys_check_ban(pid_t pid, char ban){
 	struct pid *pid_struct;
 	struct task_struct *task;
-	char c;
+	long res;
 	if(ban != 'g' && ban != 'p' && ban != 'k'){
 		return -EINVAL;
 	}
